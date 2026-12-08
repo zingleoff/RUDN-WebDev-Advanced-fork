@@ -40,11 +40,13 @@ export function createCard(title: string) {
 }
 
 export function deleteCard(id: string) {
-    const newCards = cards.filter(
-        card => card.id !== id
-    );
+    const cardIndex = cards.findIndex(card => card.id === id);
 
-    cards = newCards;
+    if (cardIndex === -1) {
+        return false;
+    }
 
-    return newCards.length !== cards.length;
+    cards.splice(cardIndex, 1);
+
+    return true;
 }

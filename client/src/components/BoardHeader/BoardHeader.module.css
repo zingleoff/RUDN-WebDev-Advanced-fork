@@ -19,3 +19,17 @@
   align-items: center;
   gap: 12px;
 }
+
+.button {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text);
+  padding: 8px 12px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--column-bg);
+}

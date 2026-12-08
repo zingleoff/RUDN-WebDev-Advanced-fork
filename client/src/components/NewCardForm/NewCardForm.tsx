@@ -6,6 +6,7 @@ import { createCard } from "../../api/cards";
 export function NewCardForm() {
   const [title, setTitle] = useState("");
   const queryClient = useQueryClient();
+  const trimmedTitle = title.trim();
   const mutation = useMutation({
     mutationFn: createCard,
     onSuccess: () => {
@@ -13,6 +14,11 @@ export function NewCardForm() {
       queryClient.invalidateQueries({ queryKey: ["cards"] });
     },
   });
+
+  const handleAdd = () => {
+    if (!trimmedTitle || mutation.isPending) return;
+    mutation.mutate(trimmedTitle);
+  };
 
   return (
     <div className={styles.form}>
@@ -25,8 +31,8 @@ export function NewCardForm() {
       <button
         className={styles.button}
         type="button"
-        disabled={mutation.isPending}
-        onClick={() => mutation.mutate(title)}
+        disabled={mutation.isPending || !trimmedTitle}
+        onClick={handleAdd}
       >
         Добавить
       </button>

@@ -3,7 +3,7 @@ import { BoardHeader } from "./components/BoardHeader/BoardHeader";
 import { BoardColumn } from "./components/BoardColumn/BoardColumn";
 import { NewCardForm } from "./components/NewCardForm/NewCardForm";
 import styles from "./App.module.css";
-import { deleteCard, fetchCards } from "./api/cards";
+import { deleteCard, fetchCards, updateCardDone } from "./api/cards";
 
 function App() {
   const queryClient = useQueryClient();
@@ -13,6 +13,13 @@ function App() {
   });
   const deleteMutation = useMutation({
     mutationFn: deleteCard,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["cards"] });
+    },
+  });
+  const doneMutation = useMutation({
+    mutationFn: ({ id, isDone }: { id: string; isDone: boolean }) =>
+      updateCardDone(id, isDone),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["cards"] });
     },
@@ -30,6 +37,7 @@ function App() {
             <BoardColumn
               cards={cards}
               onDeleteCard={(id) => deleteMutation.mutate(id)}
+              onToggleDone={(id, isDone) => doneMutation.mutate({ id, isDone })}
             />
           )}
         </div>

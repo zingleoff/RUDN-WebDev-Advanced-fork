@@ -6,6 +6,7 @@ import styles from "./BoardColumn.module.css";
 type Props = {
   cards: Card[];
   onDeleteCard: (id: string) => void;
+  onToggleDone: (id: string, isDone: boolean) => void;
 };
 
 export function BoardColumn(props: Props) {
@@ -23,6 +24,7 @@ export function BoardColumn(props: Props) {
           title={card.title} 
           isDone={card.isDone} 
           onDelete={props.onDeleteCard}
+          onToggleDone={props.onToggleDone}
           />)}
       </div>
     </section>

@@ -24,6 +24,19 @@
   overflow-wrap: anywhere;
 }
 
+.doneLabel {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  cursor: pointer;
+}
+
+.done {
+  flex-shrink: 0;
+  accent-color: var(--accent);
+}
+
 .delete {
   flex-shrink: 0;
   border: 1px solid var(--border);

@@ -5,12 +5,28 @@ type BoardCardProps = {
   title: string;
   isDone: boolean;
   onDelete: (id: string) => void;
+  onToggleDone: (id: string, isDone: boolean) => void;
 };
 
-export function BoardCard({ id, title, isDone, onDelete }: BoardCardProps) {
+export function BoardCard({
+  id,
+  title,
+  isDone,
+  onDelete,
+  onToggleDone,
+}: BoardCardProps) {
   return (
     <div className={isDone ? styles.isDone : styles.card}>
-      <span className={styles.title}>{title}</span>
+      <label className={styles.doneLabel}>
+        <input
+          className={styles.done}
+          type="checkbox"
+          checked={isDone}
+          onChange={(event) => onToggleDone(id, event.target.checked)}
+          aria-label={`Отметить карточку «${title}» выполненной`}
+        />
+        <span className={styles.title}>{title}</span>
+      </label>
       <button
         className={styles.delete}
         type="button"

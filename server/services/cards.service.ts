@@ -50,3 +50,15 @@ export function deleteCard(id: string) {
 
     return true;
 }
+
+export function setCardDone(id: string, isDone: boolean) {
+    const card = cards.find(card => card.id === id);
+
+    if (!card) {
+        return null;
+    }
+
+    card.isDone = isDone;
+
+    return card;
+}

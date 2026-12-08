@@ -1,4 +1,4 @@
-import { createCard, deleteCard, getAllCards } from "../services/cards.service.ts";
+import { createCard, deleteCard, getAllCards, setCardDone } from "../services/cards.service.ts";
 import type { Request, Response } from "express";
 
 export function get(req: Request, res: Response) {
@@ -24,4 +24,15 @@ export function remove(req: Request, res: Response) {
     } else {
         res.sendStatus(204);
     }
+}
+
+export function markDone(req: Request, res: Response) {
+    const card = setCardDone(req.params.id, req.body.isDone);
+
+    if (!card) {
+        res.status(404).json({ error: "Карточка не найдена" });
+        return;
+    }
+
+    res.json(card);
 }

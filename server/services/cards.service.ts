@@ -1,49 +1,34 @@
+import * as cardsRepository from "../repositories/cards.repository.ts";
 import type { Card } from "../types/card.ts";
 
-let cards: Card[] = [
-    {
-        id: '1',
-        title: 'Card 1',
-        isDone: false,
-        isUrgent: false
-    },
-    {
-        id: '2',
-        title: 'Card 2',
-        isDone: false,
-        isUrgent: false
-    },
-    {
-        id: '3',
-        title: 'Card 3',
-        isDone: false,
-        isUrgent: false
-    },
-];
-
-export function getAllCards() {
-    return cards;
+export async function getAllCards(hideDone = false): Promise<Card[]> {
+    return cardsRepository.findAll(hideDone);
 }
 
-export function createCard(title: string) {
-    const newCard: Card = {
-        id: "2",
-        title: title,
-        isDone: false,
-        isUrgent: false
-    };
-
-    cards.push(newCard);
-
-    return newCard;
+export async function createCard(title: string, ownerId: number): Promise<Card> {
+    return cardsRepository.create(title.trim(), ownerId);
 }
 
-export function deleteCard(id: string) {
-    const newCards = cards.filter(
-        card => card.id !== id
-    );
+export type DeleteCardResult = "ok" | "not-found" | "forbidden";
 
-    cards = newCards;
+export async function deleteCard(
+    id: number,
+    userId: number,
+    role: "user" | "moderator",
+): Promise<DeleteCardResult> {
+    const ownerId = await cardsRepository.findOwnerId(id);
 
-    return newCards.length !== cards.length;
+    if (ownerId === null) {
+        return "not-found";
+    }
+
+    if (role !== "moderator" && ownerId !== userId) {
+        return "forbidden";
+    }
+
+    return await cardsRepository.deleteById(id) ? "ok" : "not-found";
+}
+
+export async function setCardDone(id: number, isDone: boolean): Promise<Card | null> {
+    return cardsRepository.setDone(id, isDone);
 }

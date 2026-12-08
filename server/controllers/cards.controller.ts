@@ -1,33 +1,46 @@
 import { createCard, deleteCard, getAllCards, setCardDone } from "../services/cards.service.ts";
 import type { Request, Response } from "express";
 
-export function get(req: Request, res: Response) {
-    const ourCards = getAllCards();
-    
+export async function get(_req: Request, res: Response) {
+    const ourCards = await getAllCards();
+
     res.json(ourCards);
 }
 
-export function post(req: Request, res: Response) {
+export async function post(req: Request, res: Response) {
     const title = req.body.title;
-    const newCard = createCard(title);
+    const newCard = await createCard(title);
 
     res.status(201).json(newCard);
 }
 
-export function remove(req: Request, res: Response) {
-    const id = req.params.id;
+export async function remove(req: Request, res: Response) {
+    const id = Number(req.params.id);
 
-    const isDeleted = deleteCard(id);
+    if (!Number.isInteger(id) || id <= 0) {
+        res.status(400).json({ error: "Некорректный идентификатор карточки" });
+        return;
+    }
+
+    const isDeleted = await deleteCard(id);
 
     if (!isDeleted) {
         res.status(404).json({ error: "Карточка не найдена" });
-    } else {
-        res.sendStatus(204);
+        return;
     }
+
+    res.sendStatus(204);
 }
 
-export function markDone(req: Request, res: Response) {
-    const card = setCardDone(req.params.id, req.body.isDone);
+export async function markDone(req: Request, res: Response) {
+    const id = Number(req.params.id);
+
+    if (!Number.isInteger(id) || id <= 0) {
+        res.status(400).json({ error: "Некорректный идентификатор карточки" });
+        return;
+    }
+
+    const card = await setCardDone(id, req.body.isDone);
 
     if (!card) {
         res.status(404).json({ error: "Карточка не найдена" });

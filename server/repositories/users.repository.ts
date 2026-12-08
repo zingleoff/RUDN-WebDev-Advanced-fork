@@ -18,6 +18,24 @@ function toUser(row: UserRow): User {
   };
 }
 
+export async function findByEmailWithHash(
+  email: string,
+): Promise<{ user: User; passwordHash: string } | null> {
+  const result = await pool.query<UserRow & { password_hash: string }>(
+    `SELECT id, email, display_name, role, password_hash
+     FROM users
+     WHERE email = $1`,
+    [email],
+  );
+
+  if (result.rows.length === 0) {
+    return null;
+  }
+
+  const row = result.rows[0];
+  return { user: toUser(row), passwordHash: row.password_hash };
+}
+
 export async function insert(
   email: string,
   displayName: string,

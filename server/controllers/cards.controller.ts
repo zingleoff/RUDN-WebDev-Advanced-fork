@@ -1,8 +1,16 @@
 import { createCard, deleteCard, getAllCards, setCardDone } from "../services/cards.service.ts";
 import type { Request, Response } from "express";
 
-export async function get(_req: Request, res: Response) {
-    const ourCards = await getAllCards();
+export async function get(req: Request, res: Response) {
+    const hideDoneParam = req.query.hideDone;
+
+    if (hideDoneParam !== undefined && hideDoneParam !== "true" && hideDoneParam !== "false") {
+        res.status(400).json({ error: "Параметр hideDone должен быть true или false" });
+        return;
+    }
+
+    const hideDone = hideDoneParam === "true";
+    const ourCards = await getAllCards(hideDone);
 
     res.json(ourCards);
 }

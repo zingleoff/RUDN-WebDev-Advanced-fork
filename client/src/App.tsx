@@ -4,12 +4,14 @@ import { BoardColumn } from "./components/BoardColumn/BoardColumn";
 import { NewCardForm } from "./components/NewCardForm/NewCardForm";
 import styles from "./App.module.css";
 import { deleteCard, fetchCards, updateCardDone } from "./api/cards";
+import { useBoardFiltersStore } from "./store/boardFilters";
 
 function App() {
   const queryClient = useQueryClient();
+  const hideDone = useBoardFiltersStore((state) => state.hideDone);
   const { data: cards = [], isLoading } = useQuery({
-    queryKey: ["cards"],
-    queryFn: fetchCards,
+    queryKey: ["cards", hideDone],
+    queryFn: () => fetchCards(hideDone),
   });
   const deleteMutation = useMutation({
     mutationFn: deleteCard,

@@ -46,6 +46,15 @@ export async function create(title: string, ownerId: number): Promise<Card> {
     return toCard(result.rows[0]);
 }
 
+export async function findOwnerId(id: number): Promise<number | null> {
+    const result = await pool.query<{ owner_id: number }>(
+        "SELECT owner_id FROM cards WHERE id = $1",
+        [id],
+    );
+
+    return result.rows.length === 0 ? null : result.rows[0].owner_id;
+}
+
 export async function deleteById(id: number): Promise<boolean> {
     const result = await pool.query(
         "DELETE FROM cards WHERE id = $1",

@@ -5,10 +5,13 @@ export function checkCard(
     res: Response, 
     next: NextFunction
 ) {
-    if (!req.body.title) {
-        res.sendStatus(400);
+    const title = typeof req.body?.title === "string" ? req.body.title.trim() : "";
+
+    if (!title) {
+        res.status(400).json({ error: "Название карточки не может быть пустым" });
         return;
     }
 
+    req.body.title = title;
     next();
 }

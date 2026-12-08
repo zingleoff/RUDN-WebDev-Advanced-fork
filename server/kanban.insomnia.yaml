@@ -1,0 +1,110 @@
+type: collection.insomnia.rest/5.0
+name: Канбан
+meta:
+  id: wrk-kanban
+  created: 1796750000000
+  modified: 1796750000000
+collection:
+  - name: auth
+    meta:
+      id: fld-auth
+      created: 1796750000000
+      modified: 1796750000000
+      sortKey: -1796750000000
+    children:
+      - name: Register
+        url: "{{ _.baseUrl }}/auth/register"
+        method: POST
+        body:
+          mimeType: application/json
+          text: '{"email":"ivan@example.com","password":"test1234"}'
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+      - name: Login Anna
+        url: "{{ _.baseUrl }}/auth/login"
+        method: POST
+        body:
+          mimeType: application/json
+          text: '{"email":"anna@example.com","password":"qwerty123"}'
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+      - name: Logout
+        url: "{{ _.baseUrl }}/auth/logout"
+        method: POST
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+  - name: cards
+    meta:
+      id: fld-cards
+      created: 1796750000000
+      modified: 1796750000000
+      sortKey: -1796749990000
+    children:
+      - name: Get cards
+        url: "{{ _.baseUrl }}/cards"
+        method: GET
+        settings:
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+      - name: Create card
+        url: "{{ _.baseUrl }}/cards"
+        method: POST
+        body:
+          mimeType: application/json
+          text: '{"title":"Карточка из Insomnia"}'
+        headers:
+          - name: Content-Type
+            value: application/json
+        settings:
+          renderRequestBody: true
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+      - name: Delete Anna card
+        url: "{{ _.baseUrl }}/cards/1"
+        method: DELETE
+        settings:
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+      - name: Delete Boris card
+        url: "{{ _.baseUrl }}/cards/3"
+        method: DELETE
+        settings:
+          encodeUrl: true
+          followRedirects: global
+          cookies:
+            send: true
+            store: true
+environments:
+  name: Base Environment
+  data:
+    baseUrl: http://localhost:3001
